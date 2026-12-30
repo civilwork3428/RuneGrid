@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#110e1d"><title>法紋列陣・宮</title>
+<style>
+:root{color-scheme:dark;--gold:#f4d494;--muted:#b3a5cc;--bg:#110e1d;--panel:#211a31;--line:#b38cda36}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#372044 0%,#151020 42%,#100d19 82%);color:#f9efff;font-family:system-ui,"Microsoft JhengHei",sans-serif;min-height:100svh;overscroll-behavior:none}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid #fff;outline-offset:2px}button:disabled{cursor:default;opacity:.55}main{max-width:600px;margin:auto;padding:12px 12px 20px}header{text-align:center;padding:12px 0 15px;position:relative}h1{margin:0;color:var(--gold);font-size:clamp(27px,7vw,45px);letter-spacing:.12em;text-shadow:0 0 20px #e7ba785e}header p{margin:4px 0 0;color:var(--muted);letter-spacing:.25em;font-size:12px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px}nav button,.action{border:1px solid var(--line);background:linear-gradient(#2b213e,#1b152b);border-radius:10px;padding:9px 5px;font-weight:700;font-size:13px}nav button span{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:2px}nav button.active{border-color:var(--gold);color:var(--gold);box-shadow:inset 0 0 13px #eecb6836}nav button.active span{color:#f0d69d}.panel{border:1px solid #a984c34d;border-radius:16px;background:linear-gradient(155deg,#261c38,#171321);padding:9px;box-shadow:0 12px 40px #0005}.status{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);padding:2px 3px 7px}.status strong{font-size:18px;color:#f6e7ff;font-variant-numeric:tabular-nums}.bar{height:4px;background:#ffffff16;overflow:hidden;border-radius:5px;margin-bottom:10px}.bar div{height:100%;background:linear-gradient(90deg,#a77ada,var(--gold));transition:width .18s}.altar{position:relative;isolation:isolate;padding:5px;border-radius:11px;background:radial-gradient(circle,#b47dec20,transparent 70%),#100d1c;border:1px solid #cfa8f344}.board{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(3px,1vw,6px);width:100%;position:relative;z-index:1}.cell,.pick{position:relative;display:grid;place-items:center;min-width:0;overflow:hidden;border:1px solid #a88bd044;border-radius:8px;background:#261f37;padding:0;aspect-ratio:1;user-select:none}.cell.empty{background:radial-gradient(circle,#8880b51a,transparent 65%),#201a2e}.cell.empty:before{content:"";width:5px;height:5px;position:absolute;border-radius:50%;background:#bcaad35b}.cell.has,.pick{background:radial-gradient(circle,var(--ink) 0%,transparent 67%),var(--shade);border-color:var(--edge)}.sigil{position:relative;display:grid;place-items:center;width:88%;height:88%;font-size:var(--glyph);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;text-shadow:0 2px 6px #0008;z-index:1}.sigil:before,.sigil:after{content:"";position:absolute;width:88%;height:88%;border:1px solid var(--edge);border-radius:50%;z-index:-1;opacity:.55}.sigil:after{width:67%;height:67%;border-style:dashed;transform:rotate(25deg);opacity:.55}.cell.fixed{border:2px solid #f4d494;box-shadow:inset 0 0 12px #f5d0904c,0 0 6px #eabf746b}.cell.fixed:after{content:"";position:absolute;inset:3px;border:1px solid #f4d49455;border-radius:5px;pointer-events:none}.cell.match:not(.fixed){outline:2px solid var(--edge);outline-offset:-2px;box-shadow:inset 0 0 18px var(--ink)}.cell.fixed.match{box-shadow:inset 0 0 18px var(--ink),0 0 8px #ffe0a7}.cell.reject{animation:shake .35s ease;border-color:#fc879d!important}.rejection{position:absolute;inset:0;display:grid;place-items:center;background:#432337;z-index:4;font-size:var(--glyph)}@keyframes shake{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}.palette{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px;margin-top:11px}.pick{aspect-ratio:auto;height:clamp(51px,13vw,71px);display:flex;flex-direction:column;justify-content:center;gap:1px;--glyph:clamp(23px,6vw,35px)}.pick .sigil{width:75%;height:65%}.pick small{font-size:10px;font-variant-numeric:tabular-nums;color:#eee7fa}.pick.selected{outline:2px solid white;outline-offset:-2px;box-shadow:0 0 10px var(--edge)}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:9px}.action{padding:10px 3px}.action.selected{border-color:#fff;background:#4d375e}.monkey{margin-top:10px;border-top:1px solid var(--line);padding:9px 3px 1px;display:flex;align-items:center;gap:7px;min-height:45px;font-size:13px}.monkey .crowd{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#f6c79c}.monkey b{font-size:16px;color:#f3d5a0}.message{height:25px;text-align:center;line-height:25px;font-size:13px;color:#e4c8fa;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.legend{color:var(--muted);font-size:12px;text-align:center;margin:10px 0 0}.legend i{display:inline-block;border:1px solid var(--gold);border-radius:3px;width:12px;height:12px;vertical-align:-2px;box-shadow:0 0 5px #eac875}.bottom{display:flex;justify-content:center;gap:18px;margin-top:9px}.link{background:none;border:none;color:#cdb7e5;font-size:12px;text-decoration:underline;text-underline-offset:3px;padding:5px}.modal{position:fixed;inset:0;display:grid;place-items:center;z-index:10;padding:18px;background:#080610c9;backdrop-filter:blur(4px)}.modal[hidden]{display:none}.dialog{max-width:420px;width:100%;border:1px solid #d5b27880;border-radius:18px;padding:22px;background:radial-gradient(circle at top,#473056,#21182e 65%);box-shadow:0 0 50px #c68ee72b;text-align:center}.dialog h2{margin:0 0 9px;color:var(--gold);font-size:24px}.dialog p{color:#e0cfe9;line-height:1.7;margin:10px 0;font-size:14px}.dialog .action{width:100%;margin-top:8px}.dialog .primary{background:#eacb94;color:#271d34;border-color:#eacb94}.dialog table{width:100%;border-collapse:collapse;font-size:12px}.dialog th,.dialog td{padding:8px 2px;border-bottom:1px solid #ffffff20}.resultIcon{font-size:45px;line-height:1.2;margin:10px}.flash{animation:resonance .9s ease-out}@keyframes resonance{0%{box-shadow:0 0 0 0 #efc879}100%{box-shadow:0 0 30px 14px #efc87900}}@media(max-width:360px){main{padding:8px 6px}.panel{padding:6px}.cell{border-radius:5px}.action{font-size:12px}nav button{font-size:12px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.eye-board{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;margin:12px 0}.eye-board .cell{aspect-ratio:1;--glyph:clamp(18px,6vw,32px)}.eye-board .cell.fixed{border:2px solid #f4d494}.eye-note{color:#eacb94!important;font-weight:700}.nickname{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:#161020;color:#f9efff;font:inherit;outline-color:var(--gold);margin-top:4px}.result-meta{color:#eacb94!important;font-weight:700}.dialog{max-height:92svh;overflow-y:auto}.download-note{font-size:12px!important;color:#b3a5cc!important;margin:4px 0!important}.bottom .link:disabled{opacity:.35;cursor:default;text-decoration:none}.status-info{display:flex;flex-direction:column;gap:1px;line-height:1.25}.eye-button{min-height:44px;padding:8px 13px;border:2px solid #eacb94;border-radius:10px;background:linear-gradient(135deg,#65452c,#402d36);color:#ffe5aa;box-shadow:0 0 12px #eac87540,inset 0 0 10px #ffdb8030;font-weight:800;font-size:clamp(13px,3.8vw,16px);white-space:nowrap}.eye-button:hover:not(:disabled){background:#705039;box-shadow:0 0 16px #eac87580}.eye-button:active:not(:disabled){transform:scale(.98)}.eye-button:disabled{opacity:.45;box-shadow:none}.status{gap:8px}.palace-line{position:absolute;background:#d8c7eb;opacity:.92;pointer-events:none;z-index:3;border-radius:1px;box-shadow:0 0 4px #21152d}.palace-line.h{height:2px;left:0;right:0;transform:translateY(-50%)}.palace-line.v{width:2px;top:0;bottom:0;transform:translateX(-50%)}.eye-board{position:relative}.palace-label{color:#e1cffa}.assist-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.assist-row button{min-width:0;padding:8px 4px;font-size:clamp(12px,3.55vw,16px)}.repair-button{border-color:#8ae5ed;background:linear-gradient(135deg,#214e58,#26384a);color:#cbfbff;box-shadow:0 0 12px #62d7e94a,inset 0 0 8px #8ae5ed25}.repair-button:hover:not(:disabled){background:#29636c;box-shadow:0 0 16px #8ae5ed80}.cell.repair:not(.fixed){border:3px solid #8efaff!important;outline:2px solid #e2ffff;outline-offset:-4px;box-shadow:inset 0 0 17px #7ff9ff9c,0 0 9px #8efaffb5!important}.repair-status{color:#abf5fa;font-size:12px;line-height:1.4;text-align:center;min-height:18px;margin:7px 0 1px}.status-info{flex-direction:row;align-items:center;width:100%;justify-content:space-between}.status-info strong{flex-shrink:0}.rejection{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:1px}.rejection-face{font-size:calc(var(--glyph) * .60);line-height:1}.rejection-tag{font-size:clamp(8px,2vw,12px);font-weight:800;color:#ffe1e6;line-height:1;text-align:center;max-width:100%;white-space:normal;overflow-wrap:anywhere}.message{white-space:normal;min-height:25px;height:auto;line-height:1.4;padding-top:3px;font-size:clamp(11px,3.4vw,13px)}.palace-letter{position:absolute;z-index:2;pointer-events:none;display:grid;place-items:center;width:clamp(13px,3vw,19px);height:clamp(13px,3vw,19px);font-size:clamp(9px,2.5vw,13px);line-height:1;font-weight:800;border:1px solid #d8c7eb;border-radius:4px;background:#30223e;color:#fff;box-shadow:0 1px 3px #0007}.cell.empty:before{display:none}.palace-empty{color:#b9a9d3;font-size:calc(var(--glyph)*.62);font-weight:750;line-height:1;pointer-events:none}</style></head>
+<body><main><header><h1>法紋列陣</h1><p>新法則・宮</p></header><nav id="levels" aria-label="盤面等級"></nav><section class="panel"><div class="status"><div class="status-info"><span id="levelName"></span><strong id="progress"></strong></div></div><div class="assist-row"><button type="button" class="eye-button" id="eye" aria-label="作弊之眼：顯示預設解">👁 作弊之眼 · 0</button><button type="button" class="eye-button repair-button" id="repair" aria-label="修陣之眼：點亮建議撤回的圖騰">🔮 修陣之眼 · 0</button></div><div class="bar"><div id="progressBar"></div></div><div class="altar" id="altar"><div id="board" class="board" aria-label="法紋盤面"></div></div><div id="repairStatus" class="repair-status" role="status" aria-live="polite"></div><div id="palette" class="palette" aria-label="選擇圖騰"></div><div class="actions"><button class="action" id="erase">清除</button><button class="action" id="reset">重置</button><button class="action" id="next">換題</button><button class="action" id="quit">棄權</button></div><div class="monkey"><span class="crowd" id="crowd">🙈</span><span>不忍直視 <b id="monkeys">0</b> 次</span></div><div class="message" id="message" role="status" aria-live="polite"></div></section><p class="legend"><i></i> 金光為出題圖騰，不可修改。橫、直、宮皆不得重複。字母僅為宮內座標。</p><div class="bottom"><button class="link" id="manual">玩法說明</button><button class="link" id="checkin" disabled>本局打卡</button></div></main><div class="modal" id="modal" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle"></h2><div id="modalContent"></div><div id="modalActions"></div></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), levels=[{n:4,name:'理論',fixed:4},{n:6,name:'進階',fixed:8},{n:8,name:'優等',fixed:16}];
+const icons=['🔥','💧','🌿','⚡','🌙','❄️','💎','☀️'], names=['火','水','森','雷','月','冰','晶','日'], colors=[['#f04c5d','#512028','#ff947e'],['#3c91f0','#142e55','#73c9ff'],['#35bc76','#173e2b','#83ed9c'],['#f0ca40','#554119','#ffe38b'],['#a16bee','#42285a','#d6a4ff'],['#48cfe2','#1e4554','#9af5ff'],['#f092c9','#4a254b','#ffc1f0'],['#ff9b44','#56311b','#ffc18a']];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function palace(i,n){const row=Math.floor(i/n),col=i%n;return Math.floor(row/2)*2+Math.floor(col/(n/2))}
+function generate(n){
+ const full=Array(n*n).fill(-1),rows=Array(n).fill(0),cols=Array(n).fill(0),zones=Array(n).fill(0),all=(1<<n)-1;
+ let visits=0;
+ function search(left){if(!left)return true;if(++visits>20000)return false;let best=-1,opts=0,min=n+1;
+  for(let i=0;i<full.length;i++)if(full[i]<0){let r=Math.floor(i/n),c=i%n,z=palace(i,n),m=all&~(rows[r]|cols[c]|zones[z]),ct=0;for(let q=m;q;q&=q-1)ct++;if(ct===0)return false;if(ct<min){best=i;opts=m;min=ct;if(ct===1)break}}
+  let r=Math.floor(best/n),c=best%n,z=palace(best,n);for(const v of shuffle(Array.from({length:n},(_,j)=>j).filter(j=>opts&(1<<j)))){let bit=1<<v;full[best]=v;rows[r]|=bit;cols[c]|=bit;zones[z]|=bit;if(search(left-1))return true;rows[r]^=bit;cols[c]^=bit;zones[z]^=bit;full[best]=-1;if(visits>20000)return false}return false
+ }
+ if(search(n*n))return full;
+ // Guaranteed fallback: permute symbols, row bands, rows in bands, column stacks and columns in stacks.
+ const sy=shuffle(Array.from({length:n},(_,j)=>j)),w=n/2,rw=shuffle(Array.from({length:w},(_,j)=>j)).flatMap(b=>shuffle([0,1]).map(r=>b*2+r)),cl=shuffle([0,1]).flatMap(b=>shuffle(Array.from({length:w},(_,j)=>j)).map(c=>b*w+c));
+ return rw.flatMap(r=>cl.map(c=>sy[(r*w+Math.floor(r/2)+c)%n]))
+}
+function slotIndex(i,n){return (Math.floor(i/n)%2)*(n/2)+(i%n)%(n/2)}
+const slotName=(i,n)=>String.fromCharCode(65+slotIndex(i,n));
+function palaceLines(grid,n){
+ for(let r=2;r<n;r+=2){const line=document.createElement('span');line.className='palace-line h';line.style.top=(r/n*100)+'%';line.setAttribute('aria-hidden','true');grid.append(line)}
+ const line=document.createElement('span');line.className='palace-line v';line.style.left='50%';line.setAttribute('aria-hidden','true');grid.append(line)
+}
+function makePuzzle(n,k){let solution=generate(n), indices=shuffle(Array.from({length:n*n},(_,i)=>i)).slice(0,k);return {solution,given:solution.map((v,i)=>indices.includes(i)?v:-1)}}
+// Find a complete arrangement that preserves fixed clues and minimizes changed player symbols.
+function repairPlan(current,fixed,preset,n,ms=600){
+ const size=n*n, all=(1<<n)-1, row=Array.from({length:size},(_,i)=>Math.floor(i/n)), col=Array.from({length:size},(_,i)=>i%n), zone=Array.from({length:size},(_,i)=>palace(i,n));
+ const pop=Array.from({length:1<<n},(_,i)=>i.toString(2).replace(/0/g,'').length), costOf=b=>b.reduce((t,v,i)=>t+(current[i]>=0&&current[i]!==v?1:0),0);
+ let best=preset.slice(),bestCost=costOf(best),deadline=Date.now()+ms;
+ if(bestCost===0)return {indices:[],exact:true,completion:best};
+ function run(base,opt,until,limit){
+  let b=base.slice(),rs=new Int32Array(n),cs=new Int32Array(n),zs=new Int32Array(n),left=0,calls=0,stopped=false,found=false;
+  for(let i=0;i<size;i++){let v=b[i];if(v<0){left++;continue}let bit=1<<v;if((rs[row[i]]|cs[col[i]]|zs[zone[i]])&bit)return {exact:true,found:false};rs[row[i]]|=bit;cs[col[i]]|=bit;zs[zone[i]]|=bit;}
+  function dfs(rem,cost){
+   if(stopped||bestCost===0)return;
+   if(++calls>limit||((calls&127)===1&&Date.now()>=until)){stopped=true;return}
+   if(!rem){found=true;if(cost<bestCost){bestCost=cost;best=b.slice()}return}
+   if(opt&&cost>=bestCost)return;
+   let idx=-1,mask=0,min=n+1,forced=0;
+   for(let i=0;i<size;i++)if(b[i]<0){let m=all&~(rs[row[i]]|cs[col[i]]|zs[zone[i]]);if(!m)return;let c=pop[m];if(opt&&current[i]>=0&&!(m&(1<<current[i])))forced++;if(c<min||(c===min&&idx>=0&&current[i]>=0&&current[idx]<0)){min=c;idx=i;mask=m}}
+   if(opt&&cost+forced>=bestCost)return;
+   let r=row[idx],c=col[idx],z=zone[idx],preferred=current[idx]>=0?1<<current[idx]:0;
+   while(mask){let bit=(mask&preferred)|| (mask&-mask);mask^=bit;let v=31-Math.clz32(bit),next=cost+(current[idx]>=0&&current[idx]!==v?1:0);if(opt&&next>=bestCost)continue;
+    b[idx]=v;rs[r]|=bit;cs[c]|=bit;zs[z]|=bit;dfs(rem-1,next);b[idx]=-1;rs[r]^=bit;cs[c]^=bit;zs[z]^=bit;if(stopped||bestCost===0||(!opt&&found))return
+   }
+  }
+  dfs(left,0);return {exact:!stopped,found};
+ }
+ // First test whether all current symbols can remain in place.
+ run(current,false,Math.min(deadline,Date.now()+90),28000);
+ if(bestCost===0)return {indices:[],exact:true,completion:best};
+ // Improve the known valid reference while preserving every fixed clue.
+ const search=run(fixed,true,deadline,400000);
+ return {indices:current.map((v,i)=>v>=0&&fixed[i]<0&&v!==best[i]?i:-1).filter(i=>i>=0),exact:search.exact,completion:best};
+}
+let level=0,n=4,given=[],board=[],solution=[],selected=0,monkeys=0,eyeUses=0,repairUses=0,repairMarks=new Set(),repairBusy=false,repairText="",played=false,finished=false,err=-1,errReason="",timer=0,gameId=0,result=null;
+function start(idx){clearTimeout(timer);gameId++;level=idx;n=levels[idx].n;const puzzle=makePuzzle(n,levels[idx].fixed);given=puzzle.given;solution=puzzle.solution;board=given.slice();selected=0;monkeys=0;eyeUses=0;repairUses=0;repairMarks.clear();repairBusy=false;repairText="";played=false;finished=false;err=-1;result=null;errReason="";$('modal').hidden=true;$('altar').classList.remove('flash');render();say('選擇圖騰，再點選格子。')}
+function say(s){$('message').textContent=s}
+function tint(el,v){const [ink,shade,edge]=colors[v];el.style.setProperty('--ink',ink+'65');el.style.setProperty('--shade',shade);el.style.setProperty('--edge',edge)}
+function buildSigil(v){const el=document.createElement('span');el.className='sigil';el.textContent=icons[v];return el}
+function render(){const l=levels[level];$('levels').replaceChildren(...levels.map((x,i)=>{const b=document.createElement('button');b.className=i===level?'active':'';b.innerHTML=x.name+'<span>'+x.n+'×'+x.n+'</span>';b.onclick=()=>i===level?null:change(i);return b}));$('levelName').textContent=l.name+' · '+n+'×'+n+'／2×'+(n/2)+'宮';const count=board.filter(v=>v>=0).length;$('progress').textContent=count+' / '+n*n;$('progressBar').style.width=(count/(n*n)*100)+'%';const grid=$('board');grid.style.setProperty('--n',n);grid.style.setProperty('--glyph','clamp(19px, '+(68/n)+'vw, '+Math.round(480/n*.7)+'px)');grid.replaceChildren(...board.map((v,i)=>{let b=document.createElement('button');b.className='cell '+(v>=0?'has':'empty')+(given[i]>=0?' fixed':'')+(v>=0&&v===selected?' match':'')+(err===i?' reject':'')+(repairMarks.has(i)?' repair':'');b.setAttribute('aria-label','第'+(Math.floor(i/n)+1)+'列第'+(i%n+1)+'格，'+(v>=0?names[v]:'空格')+(given[i]>=0?'，固定':'')+'，第'+(palace(i,n)+1)+'宮 '+slotName(i,n)+'位'+(repairMarks.has(i)?'，建議撤回':''));if(v>=0){tint(b,v);b.append(buildSigil(v))}else{const letter=document.createElement('span');letter.className='palace-empty';letter.textContent=slotName(i,n);b.append(letter)}if(err===i){let m=document.createElement('span');m.className='rejection';m.setAttribute('aria-label','駁回：'+errReason);const face=document.createElement('span');face.className='rejection-face';face.textContent='🙈';m.append(face);const tag=document.createElement('span');tag.className='rejection-tag';tag.textContent=errReason;m.append(tag);b.append(m)}b.onclick=()=>place(i);return b}));palaceLines(grid,n);const pal=$('palette');pal.style.setProperty('--n',n);pal.replaceChildren(...icons.slice(0,n).map((v,i)=>{const b=document.createElement('button');b.className='pick'+(selected===i?' selected':'');tint(b,i);b.append(buildSigil(i));const small=document.createElement('small');small.textContent=board.filter(x=>x===i).length+'/'+n;b.append(small);b.setAttribute('aria-label','選擇'+names[i]);b.setAttribute('aria-pressed',selected===i);b.onclick=()=>{selected=i;err=-1;render();say('選擇'+names[i]+'法紋')};return b}));$('erase').classList.toggle('selected',selected===-1);$('monkeys').textContent=monkeys;$('crowd').textContent=monkeys===0?'🙈':('🙈 '.repeat(Math.min(8,monkeys))+(monkeys>8?'…':''));$('quit').disabled=finished;$('reset').disabled=finished;$('eye').disabled=finished;$('eye').textContent='👁 作弊之眼 · '+eyeUses;$('repair').disabled=finished||repairBusy;$('repair').textContent=repairBusy?'🔮 修陣中…':'🔮 修陣之眼 · '+repairUses;$('repairStatus').textContent=repairText;$('checkin').disabled=!result; $('erase').disabled=finished}
+function conflictReason(i,v){
+ let line=false,zone=false;
+ for(let j=0;j<board.length;j++){if(j===i||board[j]!==v)continue;
+  if(Math.floor(j/n)===Math.floor(i/n)||j%n===i%n)line=true;
+  if(palace(j,n)===palace(i,n))zone=true;
+ }
+ return [line?'撞線':'',zone?'撞宮':''].filter(Boolean).join('＋')
+}
+function reject(i,reason){played=true;monkeys++;err=i;errReason=reason;clearTimeout(timer);render();say('🙈 '+reason+(monkeys>=3?'｜換個題目吧，BOY！':'｜不忍直視！'));const g=gameId;timer=setTimeout(()=>{if(g===gameId){err=-1;render()}},550)}
+function place(i){if(finished)return;if(given[i]>=0){reject(i,"越權");return}const reason=selected>=0?conflictReason(i,selected):"";if(reason){reject(i,reason);return}if(board[i]===selected)return;played=true;if(selected<0&&repairMarks.has(i)){repairMarks.delete(i);repairText=repairMarks.size?'尚有 '+repairMarks.size+' 格建議撤回。':'建議撤回的圖騰已清除，可重新配置。'}else{repairMarks.clear();repairText=''}board[i]=selected;err=-1;clearTimeout(timer);render();say(selected<0?'已清除法紋。':'');if(board.every(v=>v>=0)&&valid(board,n)){finished=true;captureResult(false,level);render();$('altar').classList.add('flash');say('法紋歸位！');showResult(false,level)}}
+function valid(b,n){for(let r=0;r<n;r++){if(new Set(b.slice(r*n,r*n+n)).size!==n||new Set(Array.from({length:n},(_,c)=>b[c*n+r])).size!==n)return false}if(!b.every(v=>Number.isInteger(v)&&v>=0&&v<n))return false;for(let z=0;z<n;z++){if(new Set(b.filter((_,i)=>palace(i,n)===z)).size!==n)return false}return true}
+function dialog(title,content,actions){$('modalTitle').textContent=title;$('modalContent').replaceChildren();$('modalContent').append(content);$('modalActions').replaceChildren(...actions.map(({label,run,primary})=>{let b=document.createElement('button');b.className='action'+(primary?' primary':'');b.textContent=label;b.onclick=run;return b}));$('modal').hidden=false}
+function close(){$('modal').hidden=true}
+function para(s){const el=document.createElement('p');el.textContent=s;return el}
+function captureResult(abandoned,target){result={abandoned,target,level,n,board:board.slice(),given:given.slice(),monkeys,eyeUses,repairUses,date:new Date(),nickname:''}}
+function showResult(abandoned,target){
+ const snap=result;if(!snap)return;
+ const body=document.createElement('div');const icon=document.createElement('div');icon.className='resultIcon';icon.textContent=abandoned?'🙈':'✦';body.append(icon);
+ if(abandoned){const line=para('我才沒有生氣咧(╯‵□′)╯︵┻━┻');line.style.fontWeight='bold';body.append(line)}
+ body.append(para(levels[snap.level].name+' '+snap.n+'×'+snap.n+'　｜　'+snap.board.filter(v=>v>=0).length+'/'+snap.n*snap.n+' 格　｜　🙈 '+snap.monkeys+' 次'));
+ const eye=para('作弊之眼：'+(snap.eyeUses?'已使用 '+snap.eyeUses+' 次':'未使用（0 次）'));eye.className='result-meta';body.append(eye);const repair=para('修陣之眼：'+(snap.repairUses?'已使用 '+snap.repairUses+' 次':'未使用（0 次）'));repair.className='result-meta';repair.style.color='#abf5fa';body.append(repair);
+ const nick=document.createElement('input');nick.className='nickname';nick.placeholder='打卡暱稱（選填）';nick.maxLength=20;nick.value=snap.nickname;nick.setAttribute('aria-label','打卡暱稱');nick.oninput=()=>{snap.nickname=nick.value};body.append(nick);
+ const tip=para('JPG 會保留本局實際盤面與紀錄。');tip.className='download-note';body.append(tip);
+ const actions=[{label:'JPG 打卡',primary:true,run:()=>exportJpg(snap)}, {label:abandoned?'換題':'下一題',run:()=>start(abandoned?target:snap.level)},{label:'查看盤面',run:close}];
+ dialog(abandoned?'卑鄙的出題者！':'法紋歸位！',body,actions)
+}
+function abandon(target){if(finished)return;finished=true;clearTimeout(timer);err=-1;captureResult(true,target);render();showResult(true,target)}
+function showEye(){
+ if(finished)return;
+ eyeUses++;played=true;err=-1;clearTimeout(timer);render();
+ const content=document.createElement('div'), note=para('這是出題時的一組合法解，並非唯一標準答案。');note.className='eye-note';content.append(note);
+ const grid=document.createElement('div');grid.className='eye-board';grid.style.setProperty('--n',n);
+ solution.forEach((v,i)=>{const cell=document.createElement('div');cell.className='cell has'+(given[i]>=0?' fixed':'');tint(cell,v);cell.append(buildSigil(v));grid.append(cell)});palaceLines(grid,n);
+ content.append(grid,para('本局已使用 '+eyeUses+' 次。打卡將如實標註，不影響過關。'));
+ dialog('👁 作弊之眼',content,[{label:'返回列陣',primary:true,run:close}])
+}
+function showRepair(){
+ if(finished||repairBusy)return;
+ repairUses++;played=true;repairBusy=true;repairMarks.clear();repairText='修陣中…';err=-1;clearTimeout(timer);render();
+ const id=gameId, snapshot=board.slice(), clues=given.slice(), reference=solution.slice(), size=n;
+ setTimeout(()=>{
+  if(id!==gameId||finished)return;
+  if(!board.every((v,i)=>v===snapshot[i])){repairBusy=false;repairText='盤面已變更；請重新開啟修陣之眼。';render();return}
+  const plan=repairPlan(snapshot,clues,reference,size);
+  repairBusy=false;repairMarks=new Set(plan.indices);
+  repairText=plan.indices.length?(plan.exact?'最少建議撤回 ':'可行修陣方案，建議撤回 ')+plan.indices.length+' 格'+(plan.exact?'。':'（未證最少）。'):'目前盤面仍有解，無須撤回。';
+  render();
+ },25);
+}
+function cardCanvas(snap){
+ const c=document.createElement('canvas');c.width=1080;c.height=1440;const g=c.getContext('2d');if(!g)throw Error('Canvas unavailable');
+ const W=c.width,H=c.height, font='"Microsoft JhengHei","PingFang TC","Noto Sans CJK TC",sans-serif';
+ const text=(str,x,y,size,col='#fff1e0',bold=false,maxWidth=920)=>{g.font=(bold?'700 ':'400 ')+size+'px '+font;g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(str,x,y,maxWidth)};
+ const box=(x,y,w,h,r,fill,stroke=null,lw=1)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}};
+ const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#382443');bg.addColorStop(.55,'#181223');bg.addColorStop(1,'#241833');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ box(34,34,W-68,H-68,32,'#20182d','#c4a16c',3);
+ text('法紋列陣',540,104,64,'#f4d494',true);text('新法則・宮',540,164,24,'#c8b2e2');
+ text(snap.abandoned?'卑鄙的出題者！':'法紋歸位！',540,240,48,'#ffdf9b',true);
+ if(snap.abandoned)text('我才沒有生氣咧(╯‵□′)╯︵┻━┻',540,289,28,'#f4e1ed',true);
+ else text('列陣完成',540,289,29,'#d7b9fa',true);
+ const area=800,gap=8,cell=(area-gap*(snap.n-1))/snap.n,top=330,left=(W-area)/2;
+ snap.board.forEach((v,i)=>{const x=left+(i%snap.n)*(cell+gap),y=top+Math.floor(i/snap.n)*(cell+gap),cx=x+cell/2,cy=y+cell/2,fx=snap.given[i]>=0;box(x,y,cell,cell,11,v<0?'#2b243b':colors[v][1],fx?'#f4d494':v<0?'#635075':colors[v][2],fx?5:2);
+ if(v>=0){g.beginPath();g.arc(cx,cy,cell*.38,0,Math.PI*2);g.strokeStyle=colors[v][2];g.globalAlpha=.65;g.lineWidth=2;g.stroke();g.globalAlpha=1;g.font=Math.round(cell*.64)+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(icons[v],cx,cy+1,cell*.85)}else{text(slotName(i,snap.n),cx,cy,Math.round(cell*.38),'#b9a9d3',true)}
+ });
+ g.strokeStyle='#d8c7eb';g.lineWidth=4;for(let r=2;r<snap.n;r+=2){const y=top+r*(cell+gap)-gap/2;g.beginPath();g.moveTo(left,y);g.lineTo(left+area,y);g.stroke()}g.beginPath();g.moveTo(left+area/2,top);g.lineTo(left+area/2,top+area);g.stroke();
+ text(levels[snap.level].name+' '+snap.n+'×'+snap.n+'　｜　'+snap.board.filter(v=>v>=0).length+'/'+snap.n*snap.n+' 格',540,1170,34,'#e7d7f8',true);
+ text('不忍直視：'+snap.monkeys+' 次',540,1221,32,'#f4d494',true);
+ text('作弊之眼：'+(snap.eyeUses?'已使用 '+snap.eyeUses+' 次':'未使用（0 次）'),540,1260,29,snap.eyeUses?'#ff9ea8':'#c0e5c8',true);text('修陣之眼：'+(snap.repairUses?'已使用 '+snap.repairUses+' 次':'未使用（0 次）'),540,1298,29,snap.repairUses?'#8efaff':'#c0e5c8',true);
+ const date=snap.date;const stamp=date.getFullYear()+'/'+String(date.getMonth()+1).padStart(2,'0')+'/'+String(date.getDate()).padStart(2,'0');
+ text((snap.nickname.trim()||'無名氏')+'　｜　'+stamp,540,1349,26,'#e0c9f7',false,900);text('金光：出題圖騰　｜　其餘為玩家配置',540,1382,18,'#b8a6d0');
+ return c
+}
+function exportJpg(snap){
+ try{const canvas=cardCanvas(snap);const a=document.createElement('a');a.href=canvas.toDataURL('image/jpeg',.94);a.download='法紋列陣_'+(snap.abandoned?'棄權':'完成')+ '_宮_'+snap.n+'x'+snap.n+'_'+snap.date.getTime()+'.jpg';document.body.append(a);a.click();a.remove()}
+ catch(e){alert('此瀏覽器無法匯出 JPG，請嘗試其他瀏覽器。')}
+}
+function change(target){if(finished||!played){start(target);return}abandon(target)}
+$('erase').onclick=()=>{if(!finished){selected=-1;err=-1;render();say('選擇要清除的玩家圖騰。')}};$('reset').onclick=()=>{if(!finished){clearTimeout(timer);board=given.slice();err=-1;repairMarks.clear();repairText='';render();say('重置本題，保留猴群與雙眼紀錄。')}};$('next').onclick=()=>change(level);$('quit').onclick=()=>{if(!finished)abandon(level)};$('manual').onclick=()=>{let p=document.createElement('div');['選一枚下方法紋，再點格子配置。','同一橫列、同一直行、同一宮區，圖騰不得重複。4×4 為2×2宮、6×6 為2×3宮、8×8 為2×4宮（高×寬）。每宮空格獨立按由左至右、由上至下標示 A、B、C…，僅供辨識位置，不限制不同宮的相同字母；填入圖騰後字母消失。','金光出題圖騰不可修改；撞線、撞宮或越權會被 🙈 駁回。','三猴勸退但不限次數；合法填滿即過關，任何合法解都接受。','修陣之眼只點亮建議撤回的圖騰，不直接顯示答案；重置保留本局猴群及雙眼使用次數；完成或棄權均可 JPG 打卡。'].forEach(x=>p.append(para(x)));dialog('玩法說明',p,[{label:'返回',primary:true,run:close}])};$('eye').onclick=showEye;$('repair').onclick=showRepair;$('checkin').onclick=()=>{if(result)showResult(result.abandoned,result.target)};
+start(0);
+</script></body></html>
